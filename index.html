@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>VEILLEURS III, le Faubourg assiégé</title>
+<meta name="description" content="Premier niveau jouable de VEILLEURS III : une nuit de défense et de récolte dans un faubourg assiégé, sous la pluie. Sur ordinateur, à la souris.">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="preload" href="fonts/grenze-gotisch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/jeu.css">
+<link rel="stylesheet" href="css/icones.css">
+</head>
+<body class="charge">
+<canvas id="gl"></canvas>
+<canvas id="ov" tabindex="0" aria-label="La rue"></canvas>
+<div id="ombres"></div>
+
+<div id="map">
+  <div id="boss"><b></b><i><u></u></i></div>
+  <div id="toasts"></div>
+  <div id="hint"></div>
+  <div id="pbadge">Pause : tu peux donner tes ordres</div>
+</div>
+
+<div id="jeu">
+  <header id="top">
+    <div class="vies" data-tip="Les lumières de la Lanterne. Trois étoiles si tu les gardes toutes les vingt."><span class="ic i-lanterne"></span><b id="tLives">20</b></div>
+    <div class="vague"><b id="tWave">0/16</b><small id="tClock">avant la nuit</small></div>
+    <div id="tMat"></div>
+    <div class="mat wag" id="tWag" data-tip="Wagons libres sur wagons possédés. Un wagon libre rejoint une ligne quand tu la choisis."><span class="ic i-wagon"></span><span><b>4/4</b><small>wagons</small></span></div>
+    <span class="esp"></span>
+    <button id="bCall" class="cire" type="button"></button>
+    <label id="bAuto" class="chk" data-tip="Appelle chaque vague dès que c’est possible, et empoche la prime d’avance."><input type="checkbox" id="iAuto"><span>Auto</span></label>
+    <div id="bSpeed" class="seg"></div>
+    <button id="bPause" class="carre" type="button" aria-label="Pause"></button>
+    <button id="bMenu" class="carre" type="button" aria-label="Menu"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2"/></svg></button>
+  </header>
+  <canvas id="frise"></canvas>
+  <aside id="side"><div id="panel"></div></aside>
+  <footer id="tools"></footer>
+</div>
+
+<div id="screen"></div>
+<div id="tip"></div>
+<div id="chargement"><div><h1>Veilleurs <span>III</span></h1><p id="chTxt">On allume les becs de gaz</p><i><u id="chBar"></u></i></div></div>
+
+<script src="js/d2data.js"></script>
+<script src="js/d2engine.js"></script>
+<script src="js/recolte.js"></script>
+<script src="js/son.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/jeu.js"></script>
+</body>
+</html>
